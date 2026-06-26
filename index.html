@@ -338,6 +338,12 @@
     /* app-specific colours */
     .istore .phone-screen { background: linear-gradient(160deg, #1a2040, #252d50); }
     .amzshop .phone-screen { background: linear-gradient(160deg, #0f2414, #1a3520); }
+    .phone-app-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+    }
 
     /* card body */
     .card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
@@ -352,9 +358,15 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 1.6rem;
       box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      overflow: hidden;
     }
     .istore  .app-icon { background: linear-gradient(135deg, #3b4fd6, #6377d2); }
     .amzshop .app-icon { background: linear-gradient(135deg, #14a05e, #34d399); }
+    .app-icon-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .app-meta { flex: 1; }
     .app-name {
@@ -370,6 +382,7 @@
     .app-desc {
       font-size: 0.9rem; color: var(--text-mid);
       line-height: 1.7; margin-bottom: 20px;
+      min-height: calc(1.7em * 4);
     }
 
     .tags {
@@ -387,6 +400,44 @@
     .tag-blue   { color: #93c5fd; border-color: rgba(147,197,253,0.25); background: rgba(147,197,253,0.07); }
     .tag-violet { color: #c4b5fd; border-color: rgba(196,181,253,0.25); background: rgba(196,181,253,0.07); }
     .tag-amber  { color: #fcd34d; border-color: rgba(252,211,77,0.25); background: rgba(252,211,77,0.07); }
+    .fit-panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+      background: rgba(12,15,26,0.26);
+    }
+    .fit-kicker {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .fit-copy {
+      color: var(--text-hi);
+      font-size: 0.84rem; font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .fit-list {
+      list-style: none;
+      display: flex; flex-direction: column;
+      gap: 8px;
+    }
+    .fit-list li {
+      position: relative;
+      color: var(--text-mid);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      padding-left: 18px;
+    }
+    .fit-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 0.72em;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
 
     /* Google Play button */
     .play-btn {
@@ -428,6 +479,12 @@
       font-size: 1.6rem; font-weight: 700; color: #fff;
       margin-bottom: 20px;
       box-shadow: 0 8px 24px rgba(99,119,210,0.3);
+      overflow: hidden;
+    }
+    .about-avatar-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .about-name {
       font-family: var(--font-disp);
@@ -494,6 +551,28 @@
       display: flex; justify-content: center; flex-wrap: wrap;
       gap: 14px;
     }
+    .tech-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tech-group {
+      background: rgba(17,24,39,0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .tech-group-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-disp);
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text-hi);
+      margin-bottom: 14px;
+    }
+    .tech-group-items {
+      display: flex; flex-wrap: wrap;
+      gap: 10px;
+    }
     .tech-pill {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--bg-card);
@@ -547,10 +626,14 @@
     @media (max-width: 768px) {
       .app-grid    { grid-template-columns: 1fr; }
       .about-grid  { grid-template-columns: 1fr; }
+      .tech-stack-grid { grid-template-columns: 1fr; }
       .nav-links   { display: none; }
       .hero        { padding-top: 100px; }
       .hero-stats  { gap: 28px; }
       .card-banner { height: 160px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .tech-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -632,9 +715,9 @@
   <section class="section" id="apps">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-label">App Showcase</div>
-        <h2 class="section-title">Live on Google Play</h2>
-        <p class="section-sub">Two commerce-focused Android apps — deployed, maintained, and refined in production.</p>
+        <div class="section-label">App Fit Guide</div>
+        <h2 class="section-title">Choose the right app for your business</h2>
+        <p class="section-sub">AMZShop is optimized for fast customer-facing sales, while iStore fits deeper inventory, purchasing, production, delivery, and reporting workflows.</p>
       </div>
 
       <div class="app-grid">
@@ -645,7 +728,7 @@
             <div class="phone-mockup tall">
               <div class="phone-screen">
                 <div class="phone-screen-inner" style="flex-direction:column;gap:4px;">
-                  <div style="width:32px;height:32px;border-radius:8px;background:rgba(99,119,210,0.4);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🏪</div>
+                  <img class="phone-app-icon" src="/assets/istore-icon.png" alt="iStore app icon preview">
                   <div style="color:rgba(165,180,252,0.7);">iStore</div>
                 </div>
               </div>
@@ -664,7 +747,9 @@
 
           <div class="card-body">
             <div class="app-identity">
-              <div class="app-icon">🏪</div>
+              <div class="app-icon">
+                <img class="app-icon-img" src="/assets/istore-icon.png" alt="iStore app icon">
+              </div>
               <div class="app-meta">
                 <div class="app-name">iStore</div>
                 <div class="app-dev">by AMZ Solutions</div>
@@ -672,14 +757,24 @@
             </div>
 
             <p class="app-desc">
-              A full-featured inventory and store management application designed for retail operations. Streamlines product cataloguing, stock tracking, and sales workflows — all in a clean, responsive Android experience.
+              Built for businesses that manage products, purchasing, production, expenses, wages, orders, payments, deliveries, and reporting across a deeper operation.
             </p>
 
             <div class="tags">
               <span class="tag tag-indigo">Inventory</span>
-              <span class="tag tag-blue">Retail</span>
+              <span class="tag tag-blue">Purchasing</span>
+              <span class="tag tag-amber">Delivery</span>
               <span class="tag tag-violet">Android</span>
-              <span class="tag tag-indigo">E-Commerce</span>
+            </div>
+
+            <div class="fit-panel">
+              <div class="fit-kicker">Choose iStore if</div>
+              <p class="fit-copy">Construction supplies, hardware, production-based retail, and delivery-heavy businesses.</p>
+              <ul class="fit-list">
+                <li>You manage inventory, purchasing, production, employee wages, and store expenses.</li>
+                <li>Your orders move from creation to multiple payments, delivery, and completion.</li>
+                <li>Your customers may be present or remote, and you need detailed payment reports.</li>
+              </ul>
             </div>
 
             <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.amzsolutions.istore" target="_blank" rel="noopener">
@@ -704,7 +799,7 @@
             <div class="phone-mockup tall">
               <div class="phone-screen">
                 <div class="phone-screen-inner" style="flex-direction:column;gap:4px;">
-                  <div style="width:32px;height:32px;border-radius:8px;background:rgba(52,211,153,0.3);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">🛍️</div>
+                  <img class="phone-app-icon" src="/assets/amzshop-icon.png" alt="AMZShop app icon preview">
                   <div style="color:rgba(110,231,183,0.7);">AMZShop</div>
                 </div>
               </div>
@@ -723,7 +818,9 @@
 
           <div class="card-body">
             <div class="app-identity">
-              <div class="app-icon">🛍️</div>
+              <div class="app-icon">
+                <img class="app-icon-img" src="/assets/amzshop-icon.png" alt="AMZShop app icon">
+              </div>
               <div class="app-meta">
                 <div class="app-name">AMZShop</div>
                 <div class="app-dev">by AMZ Solutions</div>
@@ -731,14 +828,24 @@
             </div>
 
             <p class="app-desc">
-              A dedicated mobile shopping platform built for modern consumers. Delivers a smooth, intuitive browsing-to-checkout experience with product discovery, cart management, and order tracking — optimised for everyday shoppers.
+              Built for businesses serving walk-in, dine-in, ready-to-go, or quick retail customers with products that need add-ons, variants, and flexible ordering.
             </p>
 
             <div class="tags">
-              <span class="tag tag-emerald">Shopping</span>
-              <span class="tag tag-emerald">E-Commerce</span>
+              <span class="tag tag-emerald">Food & Beverage</span>
+              <span class="tag tag-emerald">Variants</span>
+              <span class="tag tag-amber">Walk-In Sales</span>
               <span class="tag tag-violet">Android</span>
-              <span class="tag tag-amber">Commerce</span>
+            </div>
+
+            <div class="fit-panel">
+              <div class="fit-kicker">Choose AMZShop if</div>
+              <p class="fit-copy">Coffee shops, restaurants, ready-to-wear shops, boutiques, and quick-service counters.</p>
+              <ul class="fit-list">
+                <li>You serve walk-in, dine-in, ready-to-go, and counter-based customer flows.</li>
+                <li>Your products need add-ons or variants, like sizes, flavors, toppings, or styles.</li>
+                <li>You want fast product selection, cart building, checkout, and order tracking.</li>
+              </ul>
             </div>
 
             <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.amzsolutions.amzshop" target="_blank" rel="noopener">
@@ -763,16 +870,90 @@
   <!-- ── TECH STRIP ── -->
   <div class="tech-strip" id="tech">
     <div class="container">
-      <div class="tech-strip-label">Built With</div>
-      <div class="tech-logos">
-        <div class="tech-pill"><span class="tech-pill-icon">🤖</span> Android SDK</div>
-        <div class="tech-pill"><span class="tech-pill-icon">☕</span> Kotlin / Java</div>
-        <div class="tech-pill"><span class="tech-pill-icon">🏗️</span> MVVM Architecture</div>
-        <div class="tech-pill"><span class="tech-pill-icon">🔗</span> REST APIs</div>
-        <div class="tech-pill"><span class="tech-pill-icon">📦</span> Room Database</div>
-        <div class="tech-pill"><span class="tech-pill-icon">🔥</span> Firebase</div>
-        <div class="tech-pill"><span class="tech-pill-icon">⚙️</span> Agile / Scrum</div>
-        <div class="tech-pill"><span class="tech-pill-icon">🚀</span> Google Play Console</div>
+      <div class="tech-strip-label">Current Tech Stack</div>
+      <div class="tech-stack-grid">
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">⚙️</span> Core</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">Kotlin</div>
+            <div class="tech-pill">Kotlin Multiplatform / KMP</div>
+            <div class="tech-pill">Jetpack Compose / Compose Multiplatform</div>
+            <div class="tech-pill">Android native app module</div>
+            <div class="tech-pill">Android</div>
+            <div class="tech-pill">Android Gradle Plugin</div>
+            <div class="tech-pill">Target SDK: 36</div>
+            <div class="tech-pill">Min SDK: 24</div>
+            <div class="tech-pill">AndroidX Activity Compose</div>
+            <div class="tech-pill">AndroidX Core</div>
+            <div class="tech-pill">AndroidX Fragment</div>
+            <div class="tech-pill">AppCompat</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">🎨</span> UI</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">Compose Material 3</div>
+            <div class="tech-pill">Compose Foundation</div>
+            <div class="tech-pill">Compose Runtime</div>
+            <div class="tech-pill">Compose UI Tooling / Preview</div>
+            <div class="tech-pill">Material Icons Extended</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">🗄️</span> Database</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">SQLDelight</div>
+            <div class="tech-pill">SQLite on Android</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">🔥</span> Firebase</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">Firebase Analytics</div>
+            <div class="tech-pill">Firebase Crashlytics</div>
+            <div class="tech-pill">Firebase Cloud Messaging</div>
+            <div class="tech-pill">Firebase Firestore</div>
+            <div class="tech-pill">Google Services Gradle plugin</div>
+            <div class="tech-pill">Firebase Crashlytics Gradle plugin</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">📱</span> Device / Platform Features</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">Camera permission</div>
+            <div class="tech-pill">Google ML Kit / Play Services Code Scanner</div>
+            <div class="tech-pill">Bluetooth printer support</div>
+            <div class="tech-pill">FileProvider for exports/sharing</div>
+            <div class="tech-pill">PDF export using Android PdfDocument</div>
+            <div class="tech-pill">CSV/text export</div>
+            <div class="tech-pill">Email/share intents</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">🏗️</span> Architecture</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">ViewModel-based app state</div>
+            <div class="tech-pill">Repository / Use Case style domain layer</div>
+            <div class="tech-pill">Local-first data storage</div>
+            <div class="tech-pill">External effects pattern for Android actions like export, print, email, share, scan</div>
+          </div>
+        </div>
+
+        <div class="tech-group">
+          <div class="tech-group-title"><span class="tech-pill-icon">🛠️</span> Build / Tooling</div>
+          <div class="tech-group-items">
+            <div class="tech-pill">Gradle Kotlin DSL</div>
+            <div class="tech-pill">Kotlin 2.3.0</div>
+            <div class="tech-pill">Compose Multiplatform 1.10.0</div>
+            <div class="tech-pill">AGP 8.11.2</div>
+            <div class="tech-pill">SQLDelight 2.0.1</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -790,7 +971,9 @@
 
         <!-- Bio card -->
         <div class="about-card reveal">
-          <div class="about-avatar">AE</div>
+          <div class="about-avatar">
+            <img class="about-avatar-img" src="/assets/moiz-profile.png" alt="Abdulmoiz Esmail profile photo">
+          </div>
           <div class="about-name">Abdulmoiz Esmail</div>
           <div class="about-role">Senior Android Developer · AMZ Solutions</div>
           <p class="about-bio">
@@ -802,15 +985,15 @@
               <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
             </div>
             <div class="skill-row">
-              <span class="skill-label">Kotlin / Java</span>
+              <span class="skill-label">Kotlin Multiplatform</span>
               <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
             </div>
             <div class="skill-row">
-              <span class="skill-label">REST APIs & Firebase</span>
+              <span class="skill-label">Compose & Firebase</span>
               <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
             </div>
             <div class="skill-row">
-              <span class="skill-label">Agile / Scrum</span>
+              <span class="skill-label">Local-first Architecture</span>
               <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
             </div>
           </div>
